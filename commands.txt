@@ -1,0 +1,25 @@
+# System Update
+sudo apt update && sudo apt upgrade -y
+
+# Install Firewall
+sudo apt install ufw -y
+sudo ufw enable
+sudo ufw allow ssh
+
+# Install SSH
+sudo apt install openssh-server -y
+
+# Disable Root SSH login
+sudo nano /etc/ssh/sshd_config
+
+# Changed: PermitRootLogin no
+sudo systemctl restart ssh
+
+# Enable automatic updates
+sudo apt install unattended-upgrades -y
+
+# Check Authentication Logs
+sudo grep "Failed password" /var/log/auth.log
+
+
+
